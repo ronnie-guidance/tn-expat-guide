@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil Nadu Expat Guide | Guidance Tamil Nadu</title>
+  <meta name="description" content="Comprehensive guide for SE Asian expats moving to Chennai & Tamil Nadu - schools, healthcare, restaurants, housing and more.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="https://investingintamilnadu.com/favicon.ico">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  
+  <!-- React -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-serif { font-family: 'DM Serif Display', serif; }
+    
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-in { animation: slideUp 0.5s ease-out forwards; }
+    .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15); }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    
+    // Icon components using Lucide
+    const Icon = ({ name, className }) => {
+      const ref = React.useRef(null);
+      useEffect(() => {
+        if (ref.current) {
+          ref.current.innerHTML = '';
+          const icon = lucide.icons[name];
+          if (icon) {
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '24');
+            svg.setAttribute('height', '24');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('fill', 'none');
+            svg.setAttribute('stroke', 'currentColor');
+            svg.setAttribute('stroke-width', '2');
+            svg.setAttribute('stroke-linecap', 'round');
+            svg.setAttribute('stroke-linejoin', 'round');
+            svg.innerHTML = icon[2];
+            if (className) svg.setAttribute('class', className);
+            ref.current.appendChild(svg);
+          }
+        }
+      }, [name, className]);
+      return <span ref={ref} className={className}></span>;
+    };
+
+    const ChennaiExpatDashboard = () => {
+      const [activeJourney, setActiveJourney] = useState('settling');
+      const [activeCategory, setActiveCategory] = useState('schools');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [selectedItem, setSelectedItem] = useState(null);
+      const [animateIn, setAnimateIn] = useState(false);
+
+      useEffect(() => { setAnimateIn(true); }, []);
+
+      const journeyStages = {
+        arriving: {
+          label: 'Arriving',
+          description: 'Essential information for your move to Tamil Nadu',
+          color: 'from-indigo-500 to-violet-600',
+          categories: ['relocation', 'consulates', 'airports']
+        },
+        settling: {
+          label: 'Settling',
+          description: 'Set up your home, school, and daily life',
+          color: 'from-violet-500 to-purple-600',
+          categories: ['schools', 'hotels', 'apartments', 'healthcare', 'utilities', 'banking', 'groceries']
+        },
+        exploring: {
+          label: 'Exploring',
+          description: 'Discover lifestyle, dining, and attractions',
+          color: 'from-purple-500 to-fuchsia-600',
+          categories: ['malls', 'restaurants', 'attractions', 'community']
+        }
+      };
+
+      const data = {
+        relocation: [
+          { name: "Transfer of Residence (ToR) Scheme", type: "Customs Concession", icon: "📦", description: "Import used personal & household goods duty-free when relocating to India.", details: ["Eligibility: Foreign nationals or NRIs relocating to India", "Goods must be in possession abroad for at least 1 year", "Must intend to stay in India for at least 1 year", "Duty-free: ₹60,000 (~$720) for 3-6 months to ₹5,00,000 (~$6,000) for 2+ years abroad"], tips: ["Ensure visa valid for at least 1 year before applying", "Use a licensed Customs House Agent (CHA)", "Sea shipments: within 30 days of arrival", "Air shipments: within 15 days of arrival"], website: "https://www.cbic.gov.in" },
+          { name: "Importing Motor Vehicles", type: "Vehicle Import", icon: "🚗", description: "Guidelines for bringing your car to India. Note: Import duties are substantial.", details: ["Import duty: 100-125% of vehicle value", "Euro V emission standards required", "Right-hand drive (RHD) mandatory", "Vehicle inspection and homologation required"], tips: ["Consider buying locally - often more economical", "Japanese/Korean brands widely available in India", "Maruti Suzuki, Hyundai, Toyota have good service networks", "Electric vehicles have lower import duties"], website: "https://parivahan.gov.in" },
+          { name: "Importing Pets (Dogs & Cats)", type: "Pet Relocation", icon: "🐾", description: "Bring your furry companions to Tamil Nadu safely.", details: ["AQCS NOC required from Animal Quarantine", "Valid rabies vaccination (30 days - 12 months prior)", "Microchip identification required (ISO 11784/11785)", "Health certificate within 10 days of travel"], tips: ["Apply for AQCS NOC 2-3 months in advance", "Cost: ₹15,000-50,000 (~$180-600) via agent", "Chennai airport has pet clearance facilities", "Consider hiring Petfly, Carry My Pet, or AirPets"], website: "https://dahd.nic.in" },
+          { name: "Visa & FRRO Registration", type: "Immigration", icon: "📋", description: "Essential visa types and mandatory registration requirements.", details: ["Employment Visa: For working professionals", "Business Visa: For business activities", "Dependent Visa: For accompanying family", "FRRO registration mandatory within 14 days of arrival"], tips: ["FRRO Chennai: Shastri Bhavan, Haddows Road", "Bring passport, visa, photos, address proof", "Register online at indianfrro.gov.in first", "Penalty for late registration: ₹300/day (~$3.60/day)"], website: "https://indianfrro.gov.in" },
+          { name: "Shipping & Packers", type: "Moving Services", icon: "🚚", description: "Recommended international moving companies serving Chennai.", details: ["AGS Four Winds - Global relocation specialist", "Crown Relocations - Door-to-door service", "Asian Tigers - Pan-Asia expertise", "Santa Fe Relocation - End-to-end support"], tips: ["Get quotes 2-3 months before move", "Sea freight: 6-8 weeks, cost-effective", "Air freight: 1-2 weeks, expensive", "Budget: $3,000-8,000 for 20ft container"], website: "Various" }
+        ],
+        consulates: [
+          { name: "Consulate General of Japan", location: "6/11, Cenotaph Road, Teynampet", phone: "+91 44 2432 3860", services: ["Visa Services", "Notarial Services", "Emergency Assistance", "Japanese Citizen Registration"], website: "https://www.chennai.in.emb-japan.go.jp", hours: "9:00 AM - 12:30 PM, 1:30 PM - 5:00 PM (Mon-Fri)", notes: "Japanese language support available" },
+          { name: "Consulate General of Korea", location: "4th Floor, Prestige Polygon, 471 Anna Salai", phone: "+91 44 4855 9300", services: ["Visa Services", "Korean Citizen Services", "Trade Promotion", "Cultural Programs"], website: "https://overseas.mofa.go.kr/in-chennai-en", hours: "9:00 AM - 12:00 PM, 1:30 PM - 5:30 PM (Mon-Fri)", notes: "Korean language support available" },
+          { name: "U.S. Consulate General", location: "220 Anna Salai, Gemini Circle", phone: "+91 44 2857 4000", services: ["Visa Services", "American Citizen Services", "Emergency Assistance", "Notarial Services"], website: "https://in.usembassy.gov/embassy-consulates/chennai", hours: "8:00 AM - 5:00 PM (Mon-Fri)", notes: "Appointments required for most services" },
+          { name: "British Deputy High Commission", location: "20, Anderson Road, Nungambakkam", phone: "+91 44 4219 2151", services: ["Visa Services", "British Citizen Services", "Notarial Services", "Trade Support"], website: "https://www.gov.uk/world/organisations/british-deputy-high-commission-chennai", hours: "8:30 AM - 5:00 PM (Mon-Fri)" },
+          { name: "Consulate General of Singapore", location: "No.8, Khader Nawaz Khan Road, Nungambakkam", phone: "+91 44 2833 4567", services: ["Visa Services", "Singapore Citizen Services", "Business Support"], website: "https://www.mfa.gov.sg/chennai", hours: "9:00 AM - 5:00 PM (Mon-Fri)" },
+          { name: "Consulate of Malaysia", location: "No.15, Dr. Radhakrishnan Salai, Mylapore", phone: "+91 44 2811 0261", services: ["Visa Services", "Malaysian Citizen Services", "Trade Inquiries"], website: "https://www.kln.gov.my", hours: "9:00 AM - 5:00 PM (Mon-Fri)" },
+          { name: "Royal Thai Consulate General", location: "106, G.N. Chetty Road, T.Nagar", phone: "+91 44 2815 3064", services: ["Visa Services", "Thai Citizen Services", "Legalization"], website: "https://www.thaiembassy.org", hours: "9:00 AM - 12:00 PM, 1:00 PM - 5:00 PM (Mon-Fri)" }
+        ],
+        airports: [
+          { name: "Chennai International Airport (MAA)", location: "Meenambakkam, 16 km from city center", type: "International Hub", description: "South India's second busiest airport with excellent SE Asian connectivity.", connections: ["Singapore - 5+ daily (SQ, AI, IndiGo) - 3h 45m", "Kuala Lumpur - 3+ daily (MH, AK, AI) - 3h 30m", "Bangkok - 2+ daily (TG, AI) - 3h 15m", "Hong Kong - Daily (CX) - 5h 30m"], facilities: ["24/7 Operations", "Premium Lounges", "Duty Free", "Currency Exchange", "Prepaid SIM Counters", "App Cabs (Uber/Ola)"], tips: ["Pre-book airport transfer or use metro to Meenambakkam station"] },
+          { name: "Coimbatore International Airport (CJB)", location: "Peelamedu, 10 km from city center", type: "Regional International", description: "Gateway to Western Tamil Nadu's industrial and textile belt.", connections: ["Singapore - Daily (SQ, IndiGo)", "Kuala Lumpur - 4x weekly", "Sharjah - Daily", "All major Indian metros"], facilities: ["Modern Terminal", "Business Lounges", "Car Rentals", "Prepaid Taxi"], tips: ["Convenient for Tirupur textile industry visits"] }
+        ],
+        schools: [
+          { name: "American International School Chennai (AISC)", location: "Taramani", curriculum: "IB (PYP, MYP, DP) & Advanced Placement", rating: 4.8, website: "https://www.aischennai.org", description: "Premier international school with students from 50+ countries. Apple Distinguished School.", highlights: ["Apple Distinguished School", "50+ nationalities", "US university counseling", "SAT prep"], fees: "₹12-18 lakhs/year ($14,500-21,700)", languages: ["English", "Japanese Program", "Korean Support", "Spanish", "French"], expat_note: "Popular with American, Japanese & Korean expat families" },
+          { name: "KC High International School", location: "Navalur, OMR", curriculum: "Cambridge IGCSE & IB Diploma", rating: 4.7, website: "https://kchigh.com", description: "Ranked #1 in Chennai & Tamil Nadu. 25 years of educational excellence.", highlights: ["#1 in Tamil Nadu", "25+ years legacy", "Strong arts program", "Sports excellence"], fees: "₹8-15 lakhs/year ($9,600-18,000)", languages: ["English", "French", "Hindi", "Tamil"], expat_note: "Strong academic results, popular with European expats" },
+          { name: "International Village School (IVS)", location: "Sholinganallur, OMR", curriculum: "IB (PYP, MYP, DP)", rating: 4.6, website: "https://www.internationalvillage.org", description: "Trust-run IB school with teachers from 15+ countries. Inquiry-based learning focus.", highlights: ["International faculty from 15 countries", "Design thinking", "Community service focus"], fees: "₹10-16 lakhs/year ($12,000-19,300)", languages: ["English", "Tamil", "Hindi", "Spanish"], expat_note: "Diverse community, strong parent involvement" },
+          { name: "Chennai Japanese School (Supplementary)", location: "Thoraipakkam, OMR", curriculum: "Japanese MEXT Curriculum (Weekends)", rating: 4.5, website: "Contact Japanese Consulate", description: "Weekend supplementary school for Japanese children to maintain Japanese education standards.", highlights: ["Japanese national curriculum", "Saturday classes", "Cultural events", "MEXT aligned"], fees: "Contact for details", languages: ["Japanese"], expat_note: "Essential for Japanese families planning to return to Japan" },
+          { name: "CPS Global School", location: "Thirumazhisai (Residential option)", curriculum: "IB, Cambridge IGCSE & A-Levels, AP", rating: 4.6, website: "https://www.cpsglobalschool.com", description: "Award-winning residential school offering multiple international curricula.", highlights: ["Boarding available", "Multiple curricula", "Large campus", "National awards"], fees: "₹6-12 lakhs/year ($7,200-14,500)", languages: ["English", "French", "Hindi", "German"], expat_note: "Good boarding option for families with travel requirements" },
+          { name: "Hiranandani Upscale School (HUS)", location: "Oragadam (Near industrial belt)", curriculum: "IB Continuum (EYP to DP)", rating: 4.4, website: "https://hus.edu.in", description: "Complete IB continuum in Hiranandani township with modern infrastructure.", highlights: ["Full IB continuum", "World-class infrastructure", "Part of township"], fees: "₹8-14 lakhs/year ($9,600-16,900)", languages: ["English", "Hindi", "Tamil", "French"], expat_note: "Ideal for families working in Oragadam/Sriperumbudur industrial area" }
+        ],
+        hotels: [
+          { name: "ITC Grand Chola", location: "Guindy", city: "Chennai", type: "Luxury Hotel", rating: 4.7, website: "https://www.itchotels.com/in/en/itcgrandchola-chennai", amenities: ["11 Restaurants", "Kaya Kalp Spa", "5 Pools", "522 Rooms", "78 Serviced Apartments"], description: "Chennai's most iconic luxury hotel. Chola dynasty-inspired architecture. LEED Platinum certified.", priceRange: "₹15,000 - ₹80,000/night ($180-960)", phone: "+91 44 2220 0000", expat_note: "Serviced apartments ideal for long-term stays. Pan Asian restaurant excellent." },
+          { name: "The Leela Palace Chennai", location: "MRC Nagar, Adyar", city: "Chennai", type: "Luxury Hotel", rating: 4.6, website: "https://www.theleela.com/chennai", amenities: ["Seafront", "Spectra Restaurant", "SOMA Spa", "Bay of Bengal Views"], description: "Regal beachfront palace with sea-facing rooms and world-class service.", priceRange: "₹18,000 - ₹90,000/night ($217-1,085)", phone: "+91 44 3366 1234", expat_note: "Best Sunday brunch in Chennai. Quiet beachside location." },
+          { name: "Taj Coromandel", location: "Nungambakkam", city: "Chennai", type: "Heritage Luxury", rating: 4.6, website: "https://www.tajhotels.com/en-in/taj/taj-coromandel-chennai", amenities: ["Golden Dragon", "Southern Spice", "Chipstead Bar", "Jiva Spa", "Central Location"], description: "Grand classic hotel with legendary hospitality. Home to Golden Dragon (best Chinese in Chennai).", priceRange: "₹12,000 - ₹60,000/night ($145-720)", phone: "+91 44 6600 2827", expat_note: "Central location. Golden Dragon is Chennai's best Chinese restaurant." },
+          { name: "Park Hyatt Chennai", location: "Velachery", city: "Chennai", type: "Luxury Hotel", rating: 4.5, website: "https://www.hyatt.com/en-US/hotel/india/park-hyatt-chennai", amenities: ["Flying Elephant", "Rooftop Pool", "Aromathai Spa", "Modern Design"], description: "Contemporary luxury with stunning rooftop dining and city views.", priceRange: "₹10,000 - ₹50,000/night ($120-600)", phone: "+91 44 7177 1234", expat_note: "Modern feel, excellent weekend brunches." },
+          { name: "Hanu Reddy Residences", location: "Poes Garden, Wallace Garden, Alwarpet", city: "Chennai", type: "Boutique Serviced Residences", rating: 4.5, website: "https://www.hanureddyresidences.com", amenities: ["Heritage Bungalows", "4 Locations", "Near US Consulate", "Kitchen", "Garden"], description: "Charming 1960s heritage bungalows converted to serviced residences in upscale neighborhoods.", priceRange: "₹8,000 - ₹25,000/night ($96-300) | Monthly from ₹1.5L ($1,800)", phone: "+91 73057 35555", expat_note: "Homely feel, excellent for families. Popular with US/UK expats." }
+        ],
+        apartments: [
+          { name: "PAJASA Apartments", location: "OMR, Nungambakkam, Anna Nagar, Alwarpet", type: "Premium Serviced Apartments", rating: 4.4, website: "https://www.pajasaapartments.com", features: ["Fully Furnished", "Daily Housekeeping", "High-speed WiFi", "Flexible Lease", "Expat Concierge", "Airport Pickup"], description: "Premium serviced apartments with dedicated expat services and multiple Chennai locations.", priceRange: "₹60,000 - ₹1,50,000/month ($720-1,800)", expat_note: "Expat-focused with concierge services. Recommended for Japanese/Korean professionals." },
+          { name: "Adopremium Apartments", location: "T.Nagar, Alwarpet, Besant Nagar, Nungambakkam", type: "Long-stay Apartments", rating: 4.3, website: "https://www.adopremium.com/locations/chennai", features: ["1-3 BHK", "Swimming Pool", "Gym", "24/7 Security", "Power Backup", "Parking"], description: "Premium furnished apartments in upscale neighborhoods for extended stays.", priceRange: "₹60,000 - ₹2,00,000/month ($720-2,400)", expat_note: "Good for families, prime residential areas." },
+          { name: "Alcove Service Apartments", location: "Nungambakkam, Alwarpet, OMR, Mylapore", type: "Corporate Stay", rating: 4.3, website: "https://www.alcove.co.in/serviced-apartments/chennai", features: ["Corporate Packages", "Full Kitchen", "Housekeeping", "Airport Transfer", "Laundry"], description: "India's leading serviced apartment brand with extensive Chennai presence.", priceRange: "₹50,000 - ₹1,80,000/month ($600-2,170)", expat_note: "Established brand, reliable service, corporate billing available." },
+          { name: "Citadines OMR Chennai", location: "Old Mahabalipuram Road (IT Corridor)", type: "Aparthotel", rating: 4.2, website: "https://www.discoverasr.com/citadines", features: ["Studio to 2BR", "Near IT Parks", "Pool", "Gym", "Grocery Store", "Ascott Brand"], description: "International aparthotel brand, ideal for IT professionals on OMR corridor.", priceRange: "₹45,000 - ₹1,20,000/month ($540-1,445)", expat_note: "Near Tidel Park, RMZ Millenia. Good for tech professionals." }
+        ],
+        healthcare: [
+          { name: "Apollo Hospitals (Greams Road)", location: "21 Greams Lane, Off Greams Road", type: "Multi-Specialty Flagship", rating: 4.7, website: "https://www.apollohospitals.com", specialties: ["Cardiac Care", "Oncology", "Organ Transplant", "Neurology", "International Patient Services"], description: "India's leading hospital chain. Flagship Chennai facility with dedicated international wing.", highlights: ["JCI Accredited", "International Patient Coordinators", "Japanese/Korean interpreters", "Insurance TPA"], phone: "+91 44 2829 3333", priceRange: "Consultation: ₹800-2,500 ($10-30)", expat_note: "First choice for most expats. International patient dept speaks multiple languages." },
+          { name: "Fortis Malar Hospital", location: "52, 1st Main Road, Gandhi Nagar, Adyar", type: "Cardiac Specialty", rating: 4.5, website: "https://www.fortismalar.com", specialties: ["Cardiac Surgery", "Cardiology", "Nephrology", "Gastroenterology", "Emergency Care"], description: "Premier cardiac hospital with excellent emergency services. Quick response times.", highlights: ["24/7 Emergency", "Cardiac Excellence", "Cashless Insurance"], phone: "+91 44 4289 2222", priceRange: "Consultation: ₹600-2,000 ($7-24)", expat_note: "Best for cardiac emergencies. Well-organized emergency dept." },
+          { name: "MIOT International", location: "4/112 Mount Poonamallee Road, Manapakkam", type: "Orthopedic & Trauma Specialty", rating: 4.6, website: "https://www.miotinternational.com", specialties: ["Joint Replacement", "Spine Surgery", "Trauma Care", "Sports Medicine", "Rehabilitation"], description: "India's leading orthopedic hospital with world-class joint replacement program.", highlights: ["Orthopedic Excellence", "International Wing", "Rehabilitation Center", "Sports Medicine"], phone: "+91 44 4200 2288", priceRange: "Consultation: ₹700-2,500 ($8-30)", expat_note: "Go-to for any orthopedic issues. Excellent post-surgery rehab." },
+          { name: "Sankara Nethralaya", location: "18 College Road, Nungambakkam", type: "Eye Hospital (Super-Specialty)", rating: 4.8, website: "https://www.sankaranethralaya.org", specialties: ["Ophthalmology", "LASIK", "Retina", "Glaucoma", "Pediatric Eye Care"], description: "World-renowned eye care institution. Affordable excellence.", highlights: ["#1 Eye Hospital India", "Research Institution", "Affordable Care"], phone: "+91 44 2827 1616", priceRange: "Consultation: ₹500-1,500 ($6-18)", expat_note: "Best eye care in India. Very affordable for quality received." },
+          { name: "Kauvery Hospital", location: "Multiple: Alwarpet, Radial Road, OMR", type: "Multi-Specialty Chain", rating: 4.4, website: "https://www.kauveryhospital.com", specialties: ["Cardiac Care", "Neurology", "Oncology", "Emergency", "Gastroenterology"], description: "Fast-growing hospital chain with multiple Chennai and Tamil Nadu locations.", highlights: ["Multiple Locations", "24/7 Emergency", "Affordable", "Insurance Accepted"], phone: "+91 44 4000 6000", priceRange: "Consultation: ₹500-1,500 ($6-18)", expat_note: "Good emergency network across Chennai. Reasonable costs." }
+        ],
+        utilities: [
+          { name: "Airtel", type: "Mobile SIM & Broadband", icon: "📱", description: "India's premier telecom. Best 4G/5G coverage and customer service.", services: ["Prepaid SIM", "Postpaid Plans", "Xstream Fiber Broadband", "DTH TV"], tips: ["Documents: Passport + Visa + Local address proof", "Postpaid: ₹499-999/month ($6-12) unlimited", "Fiber: ₹799-3,999/month ($10-48) up to 1Gbps", "Visit Airtel Store with documents"], website: "https://www.airtel.in", phone: "121 (from Airtel) | 1800-103-4444" },
+          { name: "Jio", type: "Mobile SIM & Broadband", icon: "📱", description: "Most affordable plans with wide coverage. Owned by Reliance.", services: ["Prepaid SIM", "Postpaid Plans", "JioFiber Broadband", "JioTV"], tips: ["Visit Jio Store or Reliance Digital", "Prepaid: ₹239-999/month ($3-12)", "JioFiber: ₹399-8,499/month ($5-102)", "Unlimited 5G in many areas"], website: "https://www.jio.com", phone: "199 (from Jio) | 1800-889-9999" },
+          { name: "TANGEDCO (Electricity)", type: "Electricity", icon: "⚡", description: "State electricity provider. Landlord typically handles connection transfer.", services: ["New Connection", "Bill Payment", "Load Enhancement"], tips: ["Landlord usually transfers connection to your name", "Bills: ₹2,000-8,000/month ($24-96) for apartment", "Pay via TNEB app or at EB office", "Frequent brief outages - inverter recommended"], website: "https://www.tangedco.org", phone: "1912 (complaints)" },
+          { name: "Urban Company", type: "Home Services App", icon: "🏠", description: "On-demand home services. Verified professionals for all home needs.", services: ["Deep Cleaning: ₹2,500-5,000 ($30-60)", "AC Service: ₹500-800 ($6-10)", "Plumbing: ₹300+ ($4+)", "Electrical: ₹300+ ($4+)"], tips: ["Book via app - rated professionals", "Pay online after service", "Background verified technicians"], website: "https://www.urbancompany.com", phone: "App-based" },
+          { name: "Digital Payments Setup", type: "UPI & Banking", icon: "💳", description: "Essential apps for cashless India. UPI is ubiquitous.", services: ["Google Pay", "PhonePe", "Paytm", "Amazon Pay"], tips: ["Need Indian bank account for UPI", "International cards work at most merchants", "Cash still useful for small vendors", "ATM withdrawal: ₹20,000-25,000 limit ($240-300)"], website: "Various", phone: "N/A" }
+        ],
+        banking: [
+          { name: "HSBC India", type: "International Bank", description: "Global bank with dedicated NRI/expat services. Premium banking experience.", services: ["NRE/NRO Accounts", "Global Transfers", "Wealth Management", "Priority Banking", "Global View"], branches: "Anna Salai, Nungambakkam, Adyar", website: "https://www.hsbc.co.in", expat_friendly: true, fees: "₹10,000/month min balance ($120) for regular; ₹25L ($30K) for Premier", expat_note: "Best for those with existing HSBC relationship. Global View feature useful." },
+          { name: "DBS Bank", type: "Singapore Bank", description: "Singapore-based bank with excellent digital banking. Great for SE Asian expats.", services: ["digibank (fully digital)", "NRE/NRO Accounts", "SGD/INR corridor", "Zero-fee transfers to Singapore"], branches: "Anna Salai, OMR, Express Avenue", website: "https://www.dbs.com/in", expat_friendly: true, fees: "₹25,000 min balance ($300) or ₹5L FD ($6K)", expat_note: "Highly recommended for Singapore expats. Seamless SG-India transfers." },
+          { name: "Standard Chartered", type: "International Bank", description: "British bank with strong Asian network. Good priority banking.", services: ["Priority Banking", "NRE/NRO", "International Transfers", "Wealth Management"], branches: "Mount Road, T.Nagar, OMR, Adyar", website: "https://www.sc.com/in", expat_friendly: true, fees: "₹10,000/month min balance ($120) regular", expat_note: "Good for UK and Asian expats. Extensive branch network." },
+          { name: "ICICI Bank", type: "Indian Private Bank", description: "India's leading private bank. Excellent digital banking and wide network.", services: ["NRE/NRO Accounts", "6,000+ ATMs", "iMobile app", "Forex Services"], branches: "All major areas - 100+ in Chennai", website: "https://www.icicibank.com", expat_friendly: true, fees: "₹10,000 min balance ($120) regular; ₹25,000 ($300) for premium", expat_note: "Best branch/ATM network in Chennai. Reliable digital banking." },
+          { name: "HDFC Bank", type: "Indian Private Bank", description: "India's largest private bank. Most ATMs, best credit cards.", services: ["NRE/NRO Accounts", "Largest ATM network", "Credit Cards", "Forex"], branches: "All major areas - 150+ in Chennai", website: "https://www.hdfcbank.com", expat_friendly: true, fees: "₹10,000 min balance ($120) regular", expat_note: "Best for credit cards. Extensive network but sometimes crowded branches." }
+        ],
+        groceries: [
+          { name: "Tokyo Mart / Japan Foods", location: "OMR, Online delivery", type: "Japanese Specialty", icon: "🇯🇵", description: "Japanese groceries including fresh items, seasonings, and snacks.", products: ["Japanese Rice (Koshihikari)", "Miso", "Tofu", "Nori", "Soy Sauce (Kikkoman)", "Dashi", "Mirin", "Japanese snacks"], priceRange: "Premium pricing: 2-3x Japan prices", delivery: "Yes - WhatsApp order", expat_note: "Essential for Japanese home cooking. Order in advance for fresh tofu." },
+          { name: "Seoul Mart / K-Mart", location: "T.Nagar, OMR (near Korean restaurants)", type: "Korean Specialty", icon: "🇰🇷", description: "Korean groceries, banchan, and K-food essentials.", products: ["Kimchi (fresh)", "Gochujang", "Doenjang", "Korean Noodles", "Rice Cakes", "Soju", "Makgeolli", "Korean snacks"], priceRange: "Premium pricing", delivery: "Limited", expat_note: "Fresh kimchi available. Best to visit in person for freshness." },
+          { name: "Nature's Basket", location: "Khader Nawaz Khan Road, Phoenix Mall", type: "Premium/Gourmet Supermarket", icon: "🛒", description: "Upscale supermarket with imported and gourmet products.", products: ["Imported Cheese", "Cold Cuts", "Olive Oil", "International Brands", "Organic", "Wines"], priceRange: "Premium: ₹3,000-10,000 ($36-120) weekly shop", delivery: "Yes", website: "https://www.naturesbasket.co.in", expat_note: "Best selection of imported Western foods. Expensive but good quality." },
+          { name: "BigBasket", location: "Online delivery", type: "Online Supermarket", icon: "📦", description: "India's largest online grocery. Huge selection, reliable delivery.", products: ["All groceries", "Fresh produce", "Meat & seafood", "Organic", "Gourmet", "Household"], priceRange: "Competitive: ₹2,000-6,000 ($24-72) weekly", delivery: "Same-day, scheduled slots", website: "https://www.bigbasket.com", expat_note: "Most convenient for regular groceries. BB Star membership worth it." }
+        ],
+        malls: [
+          { name: "Phoenix MarketCity", location: "Velachery", size: "1 Million sq.ft", rating: 4.6, website: "https://www.phoenixmarketcity.com/chennai", highlights: ["300+ Stores", "PVR IMAX (10 screens)", "Palladium Luxury Wing", "Fun City Kids Zone"], brands: ["Zara", "H&M", "Sephora", "M&S", "Michael Kors", "Coach", "Muji", "Uniqlo"], description: "Chennai's largest and most popular mall. Palladium wing houses luxury brands.", hours: "10:00 AM - 10:00 PM", expat_note: "Has Muji & Uniqlo! Best mall for international brands. Palladium for luxury." },
+          { name: "Express Avenue", location: "Royapettah (Central Chennai)", size: "1.75 Million sq.ft", rating: 4.5, website: "https://www.expressavenue.in", highlights: ["210+ Brands", "Escape Cinemas (8 screens)", "EA Garden Food Court", "Central location"], brands: ["H&M", "Zara", "Sephora", "MAC", "Bobbi Brown", "Miniso", "FabIndia"], description: "Best located mall in central Chennai. Connected to Taj Connemara area.", hours: "10:30 AM - 9:30 PM (10 PM weekends)", expat_note: "Most accessible location. Good food court. Miniso inside." },
+          { name: "VR Chennai", location: "Anna Nagar", size: "2 Million sq.ft", rating: 4.5, website: "https://www.virtuous.in/vr-chennai", highlights: ["240+ Stores", "PVR Palazzo (10 screens)", "The Hive Co-working", "Boutique Hotel"], brands: ["Bath & Body Works", "Aldo", "Kama Ayurveda", "H&M", "Forever 21", "Hamleys", "Decathlon"], description: "Modern mall with Instagram-worthy design. Co-working and hotel integrated.", hours: "10:30 AM - 10:00 PM", expat_note: "Best designed mall. Bath & Body Works here. Good for families." }
+        ],
+        restaurants: [
+          { name: "Pan Asian", location: "ITC Grand Chola, Guindy", cuisine: "Japanese, Thai, Vietnamese, Chinese", rating: 4.8, priceRange: "₹4,000 - ₹6,000 for two ($48-72)", website: "https://www.itchotels.com", description: "Chennai's finest Pan-Asian restaurant. Exceptional sushi and teppanyaki. TripAdvisor #1 Japanese.", specialties: ["Sushi Omakase", "Teppanyaki", "Dim Sum", "Thai Curries", "Peking Duck"], expat_note: "Best Japanese food in Chennai. Reserve teppanyaki counter in advance." },
+          { name: "Kuuraku Chennai", location: "Nungambakkam High Road", cuisine: "Authentic Japanese", rating: 4.6, priceRange: "₹2,000 - ₹3,500 for two ($24-42)", description: "Authentic Japanese restaurant popular with Japanese expats. Excellent izakaya-style dishes.", specialties: ["Chicken Karaage", "Gyudon", "Ramen", "Izakaya dishes", "Japanese Curry"], expat_note: "Most authentic Japanese outside hotels. Japanese owner. Popular with Japanese community." },
+          { name: "Dahlia", location: "TTK Road, Alwarpet", cuisine: "Japanese", rating: 4.4, priceRange: "₹1,500 - ₹2,500 for two ($18-30)", description: "Cozy Japanese restaurant serving comfort food. 20+ years in Chennai.", specialties: ["Tempura Set", "Ebi Tempura Maki", "Gyu Don", "Bento Boxes"], expat_note: "Long-standing Japanese restaurant. Reliable comfort food. Reasonable prices." },
+          { name: "Sushi In A Box", location: "Cenotaph Road, Teynampet", cuisine: "Japanese Sushi", rating: 4.7, priceRange: "₹1,200 - ₹2,000 for two ($14-24)", description: "Fresh sushi specialist. Small, authentic, and reasonably priced.", specialties: ["Fresh Sushi", "Sashimi", "Maki Rolls", "Chirashi"], expat_note: "Best value sushi in Chennai. Small space, big flavors. Takeaway available." },
+          { name: "Benjarong", location: "Dakshin Hotel, RK Salai", cuisine: "Authentic Thai", rating: 4.6, priceRange: "₹2,500 - ₹3,500 for two ($30-42)", website: "https://www.benjarongchennai.com", description: "Chennai's premier Thai restaurant. Authentic recipes from Thailand.", specialties: ["Tom Yum Goong", "Green Curry", "Pad Thai", "Mango Sticky Rice", "Thai Fish Cakes"], expat_note: "Most authentic Thai. Thai chef. Beautiful traditional decor." },
+          { name: "Pandan Club", location: "T.Nagar", cuisine: "Modern Peranakan, Malaysian", rating: 4.5, priceRange: "₹2,500 - ₹3,500 for two ($30-42)", description: "Chennai's first Peranakan restaurant by MasterChef winner Sashi Cheliah.", specialties: ["Laksa", "Nyonya Chicken Curry", "Rendang", "Peranakan Fusion"], expat_note: "Unique SE Asian flavors. MasterChef winner chef. Great for Malaysian/Singaporean expats." },
+          { name: "Golden Dragon", location: "Taj Coromandel, Nungambakkam", cuisine: "Chinese (Sichuan, Cantonese)", rating: 4.6, priceRange: "₹3,500 - ₹5,000 for two ($42-60)", website: "https://www.tajhotels.com", description: "Chennai's most acclaimed Chinese fine-dining. Legendary dim sum.", specialties: ["Dim Sum", "Peking Duck", "Sichuan Prawns", "Cantonese dishes"], expat_note: "Best Chinese in Chennai. Weekend dim sum is a must. Reserve ahead." },
+          { name: "Avartana", location: "ITC Grand Chola, Guindy", cuisine: "Progressive South Indian Fine Dining", rating: 4.8, priceRange: "₹4,500 - ₹7,000 for two ($54-84)", description: "Award-winning fine dining reimagining South Indian cuisine. Chef's tasting menu experience.", specialties: ["Tasting Menus", "Deconstructed Classics", "Wine Pairings"], expat_note: "Must-visit for food lovers. Unique South Indian fine dining. Reserve weeks ahead." },
+          { name: "Dakshin", location: "Crowne Plaza, Adyar Park", cuisine: "Traditional South Indian", rating: 4.7, priceRange: "₹2,000 - ₹3,000 for two ($24-36)", description: "Legendary 30+ year restaurant. Best thalis in Chennai.", specialties: ["Kerala Sadya", "Chettinad Thali", "Appam & Stew", "Filter Coffee"], expat_note: "The definitive South Indian fine dining experience. Don't miss it." },
+          { name: "Murugan Idli Shop", location: "Multiple (T.Nagar flagship)", cuisine: "Tamil Vegetarian", rating: 4.5, priceRange: "₹200 - ₹400 for two ($2.40-5)", description: "Famous for the softest idlis in Chennai. Must-try local experience.", specialties: ["Idli", "Podi Idli", "Ghee Pongal", "Filter Coffee"], expat_note: "Quintessential Chennai breakfast. Very affordable. Try podi idli!" }
+        ],
+        attractions: [
+          { name: "Marina Beach", location: "Kamarajar Salai", type: "Beach", rating: 4.5, timings: "Open 24 hours (best at sunrise/sunset)", entry: "Free", description: "World's second-longest urban beach (13 km). Iconic Chennai landmark and evening gathering spot.", highlights: ["Sunrise/Sunset Views", "Street Food", "Historical Statues", "Evening bazaar"], expat_note: "Must-visit. Go for sunrise or sunset. Try sundal (chickpea snack) from vendors." },
+          { name: "Mahabalipuram", location: "60 km from Chennai (1.5-2 hours)", type: "UNESCO World Heritage Site", rating: 4.8, timings: "6 AM - 6 PM", entry: "₹40 Indians / ₹600 Foreigners ($7.20)", description: "7th-century UNESCO site with stunning rock-cut temples and Shore Temple by the sea.", highlights: ["Shore Temple", "Pancha Rathas", "Arjuna's Penance", "Beach", "Sculpture workshops"], expat_note: "Perfect weekend trip. Stay overnight at Radisson or Intercontinental. Learn stone carving!" },
+          { name: "Kapaleeshwarar Temple", location: "Mylapore", type: "Hindu Temple", rating: 4.7, timings: "5:30 AM - 12 PM, 4 PM - 9 PM", entry: "Free", description: "Magnificent 7th-century Dravidian temple. Heart of traditional Chennai.", highlights: ["Dravidian Architecture", "Gopuram (Tower)", "Evening prayers", "Mylapore heritage walk"], expat_note: "Combine with Mylapore walk. Remove shoes, dress modestly. Photography outside only." },
+          { name: "DakshinaChitra", location: "Muttukadu, ECR (25 km)", type: "Living Heritage Museum", rating: 4.5, timings: "10 AM - 6 PM (Closed Tuesdays)", entry: "₹200 Adults / ₹350 Foreigners ($4.20)", description: "Living museum showcasing traditional South Indian architecture, crafts, and culture.", highlights: ["Traditional Houses", "Craft Demonstrations", "Puppet shows", "Cultural Performances", "Workshops"], expat_note: "Best cultural introduction to South India. Great for families. Attend craft workshops!" },
+          { name: "Government Museum", location: "Pantheon Road, Egmore", type: "Museum Complex", rating: 4.3, timings: "9:30 AM - 5 PM (Closed Fridays)", entry: "₹15 Indians / ₹250 Foreigners ($3)", description: "India's second oldest museum (1851). Exceptional bronze gallery and archaeological treasures.", highlights: ["Chola Bronze Gallery (must-see)", "National Art Gallery", "Children's Museum", "Buddha gallery"], expat_note: "Bronze gallery is world-class. Allow 2-3 hours. Good A/C respite from heat." },
+          { name: "Pondicherry", location: "160 km from Chennai (3-4 hours)", type: "Weekend Getaway", rating: 4.7, timings: "N/A", entry: "Free", description: "Former French colony with European charm, beaches, and Auroville spiritual community.", highlights: ["French Quarter", "Auroville", "Promenade Beach", "French cuisine", "Cafes & boutiques"], expat_note: "Perfect weekend trip. Stay in French Quarter. Visit Auroville. Great French bakeries." }
+        ],
+        community: [
+          { name: "Japanese Association Chennai", type: "National Community", icon: "🇯🇵", description: "Official community organization for Japanese nationals. Cultural events, networking, and support.", activities: ["Monthly gatherings", "Cultural events", "Networking", "New member welcome", "Emergency support"], contact: "Via Japanese Consulate", expat_note: "Essential for Japanese families. Helps with school, housing, cultural adjustment." },
+          { name: "Korean Association Chennai", type: "National Community", icon: "🇰🇷", description: "Community support network for Korean nationals in Chennai and Tamil Nadu.", activities: ["Cultural events", "Korean BBQ gatherings", "Business networking", "Korean classes for spouses"], contact: "Via Korean Consulate", expat_note: "Growing community with Hyundai/Kia presence. Active WhatsApp groups." },
+          { name: "International Women's Association Chennai", type: "Social Network", icon: "👩‍👩‍👧‍👦", description: "Welcoming network for expat women. Social activities and cultural orientation.", activities: ["Coffee mornings", "Cultural outings", "Charity events", "Book clubs", "Newcomer welcome"], contact: "Search 'IWAC Chennai' on Facebook", expat_note: "Great for spouses. Helpful for settling in. Multi-national membership." },
+          { name: "Chennai Hash House Harriers", type: "Sports & Social", icon: "🏃", description: "International running/walking club with social focus. 'A drinking club with a running problem.'", activities: ["Weekly runs (Saturday)", "Social after-run", "Family-friendly", "All fitness levels welcome"], contact: "Search 'Chennai Hash House Harriers'", expat_note: "Great way to meet expats and locals. Very welcoming. No running experience needed." },
+          { name: "InterNations Chennai", type: "Global Expat Network", icon: "🌐", description: "International expat community with regular events and online forums.", activities: ["Monthly events", "Activity groups", "Professional networking", "Newcomer events"], website: "https://www.internations.org/chennai-expats", expat_note: "Professional networking focus. Good for business contacts. Paid membership for full access." }
+        ]
+      };
+
+      const categories = {
+        relocation: { label: 'Relocation Guide', icon: 'package', color: 'from-indigo-500 to-violet-600' },
+        consulates: { label: 'Consulates', icon: 'globe', color: 'from-indigo-500 to-violet-600' },
+        airports: { label: 'Airports', icon: 'plane', color: 'from-indigo-500 to-violet-600' },
+        schools: { label: 'International Schools', icon: 'graduation-cap', color: 'from-violet-500 to-purple-600' },
+        hotels: { label: 'Hotels & Stays', icon: 'hotel', color: 'from-violet-500 to-purple-600' },
+        apartments: { label: 'Apartments', icon: 'building', color: 'from-violet-500 to-purple-600' },
+        healthcare: { label: 'Healthcare', icon: 'heart', color: 'from-violet-500 to-purple-600' },
+        utilities: { label: 'Utilities', icon: 'wifi', color: 'from-violet-500 to-purple-600' },
+        banking: { label: 'Banking', icon: 'credit-card', color: 'from-violet-500 to-purple-600' },
+        groceries: { label: 'Groceries', icon: 'shopping-bag', color: 'from-violet-500 to-purple-600' },
+        malls: { label: 'Shopping Malls', icon: 'shopping-cart', color: 'from-purple-500 to-fuchsia-600' },
+        restaurants: { label: 'Restaurants', icon: 'utensils', color: 'from-purple-500 to-fuchsia-600' },
+        attractions: { label: 'Attractions', icon: 'landmark', color: 'from-purple-500 to-fuchsia-600' },
+        community: { label: 'Community', icon: 'users', color: 'from-purple-500 to-fuchsia-600' }
+      };
+
+      const currentJourney = journeyStages[activeJourney];
+      const currentCategory = categories[activeCategory];
+      const currentData = data[activeCategory] || [];
+
+      const filteredData = currentData.filter(item =>
+        item.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.location?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.curriculum?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.cuisine?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.type?.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+
+      useEffect(() => {
+        const journeyCategories = journeyStages[activeJourney].categories;
+        if (!journeyCategories.includes(activeCategory)) {
+          setActiveCategory(journeyCategories[0]);
+        }
+      }, [activeJourney]);
+
+      const renderStars = (rating) => (
+        <div className="flex items-center gap-1">
+          <svg className="w-4 h-4 fill-amber-400 text-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span className="text-sm font-semibold text-gray-700">{rating}</span>
+        </div>
+      );
+
+      const DetailModal = ({ item, onClose }) => {
+        if (!item) return null;
+        
+        return (
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
+            <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl" onClick={e => e.stopPropagation()} style={{animation: 'slideUp 0.3s ease-out'}}>
+              <div className={`bg-gradient-to-r ${currentCategory.color} p-6 rounded-t-3xl`}>
+                <div className="flex justify-between items-start">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-2">
+                      {item.icon && <span className="text-2xl">{item.icon}</span>}
+                      <h2 className="text-xl font-bold text-white">{item.name}</h2>
+                    </div>
+                    {item.location && (
+                      <div className="flex items-center gap-2 text-white/90 text-sm">
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span>{item.location}</span>
+                      </div>
+                    )}
+                  </div>
+                  <button onClick={onClose} className="p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors flex-shrink-0">
+                    <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                  </button>
+                </div>
+              </div>
+              
+              <div className="p-6 space-y-5">
+                {item.rating && (
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <div className="flex items-center gap-1 bg-amber-50 px-3 py-1.5 rounded-full">
+                      <svg className="w-4 h-4 fill-amber-400 text-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                      <span className="font-bold text-amber-700 text-sm">{item.rating}</span>
+                    </div>
+                    {item.type && <span className="text-gray-600 text-xs bg-gray-100 px-3 py-1.5 rounded-full">{item.type}</span>}
+                    {item.city && <span className="text-blue-600 text-xs bg-blue-50 px-3 py-1.5 rounded-full">{item.city}</span>}
+                  </div>
+                )}
+                
+                {(item.priceRange || item.fees || item.entry) && (
+                  <div className="bg-green-50 rounded-xl p-3">
+                    <div className="flex items-center gap-2">
+                      <svg className="w-4 h-4 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                      <span className="text-green-800 font-medium text-sm">{item.priceRange || item.fees || item.entry}</span>
+                    </div>
+                  </div>
+                )}
+                
+                <p className="text-gray-700 leading-relaxed text-sm">{item.description}</p>
+                
+                {item.expat_note && (
+                  <div className="bg-violet-50 border border-violet-200 rounded-xl p-4">
+                    <div className="flex items-start gap-2">
+                      <span className="text-violet-600">💡</span>
+                      <div>
+                        <span className="font-semibold text-violet-800 text-sm">Expat Tip: </span>
+                        <span className="text-violet-700 text-sm">{item.expat_note}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
+                {item.details && (
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2 text-sm">📋 Key Information</h4>
+                    <ul className="space-y-1.5">
+                      {item.details.map((d, i) => (
+                        <li key={i} className="flex items-start gap-2 text-gray-600 text-sm">
+                          <svg className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                
+                {item.tips && (
+                  <div className="bg-violet-50 rounded-xl p-4">
+                    <h4 className="font-semibold text-violet-800 mb-2 text-sm">💡 Tips</h4>
+                    <ul className="space-y-1">
+                      {item.tips.map((t, i) => (
+                        <li key={i} className="text-violet-700 text-sm">• {t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {item.highlights && (
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2 text-sm">✨ Highlights</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {item.highlights.map((h, i) => (
+                        <span key={i} className="px-2.5 py-1 bg-gray-100 rounded-full text-xs text-gray-700">{h}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                
+                {item.amenities && (
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2 text-sm">🏨 Amenities</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {item.amenities.map((a, i) => (
+                        <span key={i} className="px-2.5 py-1 bg-gray-100 rounded-full text-xs text-gray-700">{a}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {item.specialties && (
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2 text-sm">🍽️ Specialties</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {item.specialties.map((s, i) => (
+                        <span key={i} className="px-2.5 py-1 bg-gray-100 rounded-full text-xs text-gray-700">{s}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {item.services && (
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2 text-sm">🛎️ Services</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {item.services.map((s, i) => (
+                        <span key={i} className="px-2.5 py-1 bg-gray-100 rounded-full text-xs text-gray-700">{s}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {item.features && (
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2 text-sm">🏠 Features</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {item.features.map((f, i) => (
+                        <span key={i} className="px-2.5 py-1 bg-gray-100 rounded-full text-xs text-gray-700">{f}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {item.products && (
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2 text-sm">🛒 Products</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {item.products.map((p, i) => (
+                        <span key={i} className="px-2.5 py-1 bg-gray-100 rounded-full text-xs text-gray-700">{p}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {item.activities && (
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-2 text-sm">🎯 Activities</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {item.activities.map((a, i) => (
+                        <span key={i} className="px-2.5 py-1 bg-gray-100 rounded-full text-xs text-gray-700">{a}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {(item.timings || item.hours) && (
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span className="text-sm">{item.timings || item.hours}</span>
+                  </div>
+                )}
+                
+                <div className="flex gap-3 pt-4 border-t">
+                  {item.website && item.website !== 'N/A' && !item.website.includes('Contact') && !item.website.includes('Various') && (
+                    <a href={item.website} target="_blank" rel="noopener noreferrer"
+                      className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-gradient-to-r ${currentCategory.color} text-white font-medium text-sm hover:opacity-90 transition-opacity`}>
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                      Website
+                    </a>
+                  )}
+                  {item.phone && item.phone !== 'N/A' && item.phone !== 'App-based' && (
+                    <a href={`tel:${item.phone.split('|')[0].trim()}`}
+                      className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gray-100 text-gray-700 font-medium text-sm hover:bg-gray-200 transition-colors">
+                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                      Call
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-violet-50">
+          {/* Header */}
+          <header className="relative overflow-hidden">
+            <div className={`absolute inset-0 bg-gradient-to-r ${currentJourney.color}`} />
+            <div className="absolute inset-0 opacity-20">
+              <div className="absolute top-10 left-10 w-64 h-64 bg-white rounded-full blur-3xl" />
+              <div className="absolute bottom-10 right-10 w-96 h-96 bg-pink-300 rounded-full blur-3xl" />
+            </div>
+            
+            <div className="relative max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+              {/* Logo */}
+              <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
+                <div className="h-12 sm:h-16 text-white font-bold text-xl flex items-center gap-2">
+                  <div className="flex flex-col items-end">
+                    <span className="text-lg sm:text-xl font-bold tracking-tight" style={{fontFamily: 'DM Serif Display'}}>Guidance</span>
+                    <span className="text-sm sm:text-base font-medium opacity-90">TamilNadu</span>
+                  </div>
+                  <div className="flex flex-col -space-y-1">
+                    <div className="w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-indigo-400 to-violet-500 transform rotate-45"></div>
+                    <div className="w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-violet-400 to-purple-500 transform rotate-45"></div>
+                    <div className="w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-br from-purple-400 to-pink-500 transform rotate-45"></div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className={`text-center ${animateIn ? 'animate-in' : 'opacity-0'}`}>
+                <span className="text-white/80 font-medium tracking-wide uppercase text-sm">Life & Work in</span>
+                <h1 className="text-4xl sm:text-5xl font-bold text-white mb-2 font-serif">
+                  Tamil Nadu Expat Guide
+                </h1>
+                <p className="text-lg text-white/90 max-w-2xl mx-auto mb-6">
+                  Your comprehensive guide to living, working, and thriving in Tamil Nadu
+                </p>
+                
+                <div className="flex justify-center gap-2 mb-6 flex-wrap">
+                  {Object.entries(journeyStages).map(([key, stage]) => (
+                    <button key={key} onClick={() => setActiveJourney(key)}
+                      className={`px-5 py-2.5 rounded-full font-medium transition-all ${activeJourney === key ? 'bg-white text-gray-900 shadow-lg' : 'bg-white/20 text-white hover:bg-white/30'}`}>
+                      {stage.label}
+                    </button>
+                  ))}
+                </div>
+                
+                <p className="text-white/80 text-sm mb-6">{currentJourney.description}</p>
+                
+                <div className="max-w-xl mx-auto">
+                  <div className="relative">
+                    <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" placeholder='Search... (try "Japanese", "sushi", "Thai")'
+                      value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)}
+                      className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white/95 shadow-xl text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-white/30" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="absolute bottom-0 left-0 right-0">
+              <svg viewBox="0 0 1440 60" fill="none"><path d="M0 60V30C360 50 720 10 1080 30C1260 40 1380 50 1440 30V60H0Z" fill="rgb(248 250 252)" /></svg>
+            </div>
+          </header>
+          
+          {/* Category Nav */}
+          <nav className="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-gray-100 shadow-sm">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex gap-1.5 py-3 overflow-x-auto scrollbar-hide">
+                {currentJourney.categories.map((catId) => {
+                  const cat = categories[catId];
+                  if (!cat) return null;
+                  const isActive = activeCategory === catId;
+                  return (
+                    <button key={catId} onClick={() => setActiveCategory(catId)}
+                      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl whitespace-nowrap transition-all ${isActive ? `bg-gradient-to-r ${cat.color} text-white shadow-lg` : 'bg-gray-50 text-gray-600 hover:bg-gray-100'}`}>
+                      <span className="font-medium text-sm">{cat.label}</span>
+                      <span className={`text-xs px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/20' : 'bg-gray-200'}`}>{data[catId]?.length || 0}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </nav>
+          
+          {/* Main Content */}
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">{currentCategory?.label}</h2>
+                <p className="text-gray-500">{filteredData.length} results</p>
+              </div>
+            </div>
+            
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredData.map((item, index) => (
+                <div key={index} onClick={() => setSelectedItem(item)}
+                  className="bg-white rounded-2xl border border-gray-100 overflow-hidden card-hover cursor-pointer"
+                  style={{ animation: `slideUp 0.4s ease-out ${index * 0.03}s forwards`, opacity: 0 }}>
+                  <div className={`h-1.5 bg-gradient-to-r ${currentCategory.color}`} />
+                  <div className="p-5">
+                    <div className="flex items-start justify-between mb-2">
+                      <div className="flex items-center gap-2 flex-1 min-w-0">
+                        {item.icon && <span className="text-xl flex-shrink-0">{item.icon}</span>}
+                        <h3 className="font-bold text-gray-900 truncate">{item.name}</h3>
+                      </div>
+                      {item.rating && renderStars(item.rating)}
+                    </div>
+                    
+                    {item.location && (
+                      <div className="flex items-center gap-1.5 text-gray-500 text-sm mb-2">
+                        <svg className="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span className="truncate">{item.location}</span>
+                      </div>
+                    )}
+                    
+                    <div className="flex flex-wrap gap-1.5 mb-3">
+                      {item.type && <span className="px-2 py-0.5 bg-gray-100 rounded text-xs font-medium text-gray-600">{item.type}</span>}
+                      {item.city && <span className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded text-xs font-medium">{item.city}</span>}
+                      {item.cuisine && <span className="px-2 py-0.5 bg-violet-50 text-violet-700 rounded text-xs font-medium">{item.cuisine}</span>}
+                      {item.expat_friendly && <span className="px-2 py-0.5 bg-green-50 text-green-700 rounded text-xs font-medium">✓ Expat Friendly</span>}
+                    </div>
+                    
+                    {item.curriculum && <p className="text-sm text-gray-600 mb-2 line-clamp-1"><span className="font-medium">Curriculum:</span> {item.curriculum}</p>}
+                    
+                    <p className="text-gray-600 text-sm line-clamp-2 mb-4">{item.description}</p>
+                    
+                    <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+                      {(item.priceRange || item.fees || item.entry) && (
+                        <span className="text-sm font-medium text-gray-700 truncate mr-2">
+                          {(item.priceRange || item.fees || item.entry).split('|')[0]}
+                        </span>
+                      )}
+                      <div className="flex items-center gap-1 text-violet-600 font-medium text-sm ml-auto flex-shrink-0">
+                        Details
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            {filteredData.length === 0 && (
+              <div className="text-center py-16">
+                <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">No results found</h3>
+                <p className="text-gray-500">Try adjusting your search</p>
+              </div>
+            )}
+          </main>
+          
+          {/* Footer */}
+          <footer className="bg-gray-900 text-white mt-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+              <div className="grid md:grid-cols-4 gap-8">
+                <div>
+                  <h3 className="text-xl font-bold mb-4 font-serif">Tamil Nadu Expat Guide</h3>
+                  <p className="text-gray-400 text-sm">Helping international professionals settle in Tamil Nadu.</p>
+                  <p className="text-gray-500 text-xs mt-2">USD prices at ₹83 = $1</p>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-4">Arriving</h4>
+                  <ul className="space-y-2 text-gray-400 text-sm">
+                    <li>Relocation Guide</li><li>Consulates</li><li>Airports</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-4">Settling</h4>
+                  <ul className="space-y-2 text-gray-400 text-sm">
+                    <li>Schools</li><li>Healthcare</li><li>Banking</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-4">Contact</h4>
+                  <a href="https://livein.tn" className="text-violet-400 hover:text-violet-300 text-sm block mb-1">livein.tn</a>
+                  <a href="https://investingintamilnadu.com" className="text-violet-400 hover:text-violet-300 text-sm">Guidance Tamil Nadu</a>
+                </div>
+              </div>
+              <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
+                © 2026 Guidance Tamil Nadu - Government of Tamil Nadu
+              </div>
+            </div>
+          </footer>
+          
+          {selectedItem && <DetailModal item={selectedItem} onClose={() => setSelectedItem(null)} />}
+        </div>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<ChennaiExpatDashboard />);
+  </script>
+</body>
+</html>
